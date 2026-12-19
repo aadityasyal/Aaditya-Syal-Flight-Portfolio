@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-GB" data-edition="flight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#adc9e1">
+  <title>Aaditya Syal — Aerospace Design Engineer</title>
+  <meta name="description" content="Aaditya Syal — MEng aerospace engineer. Explore structural design, eVTOL and UAV projects, CFD, materials engineering, and engineering case studies.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editions.css">
+  <script defer src="editions.js"></script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.8 10A8.4 8.4 0 1 1 5 17M3.8 4v6h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" stroke-linecap="butt" d="M7 3V21M17 3V21"/></symbol>
+  </svg>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <main>
+    <section class="cover" aria-label="Introduction">
+      <div class="page">
+        <header>
+          <div class="brand"><img src="assets/mark.svg" width="50" height="30" alt="">Aerospace Design Engineer</div>
+          <nav aria-label="Main navigation">
+            <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#about">About</a>
+            <a class="wide" href="mailto:aaditya.syal@gmail.com">Email <svg><use href="#external"/></svg></a>
+            <a href="Aaditya-Syal-CV.pdf" class="cv" download="Aaditya-Syal-CV.pdf"><span class="wide">Download </span>CV <svg><use href="#download"/></svg></a>
+          </nav>
+        </header>
+        <h1>Aaditya Syal</h1>
+        <button class="hero" data-view="sailplane" aria-label="Open the concept glider in 3D">
+          <img src="assets/sailplane.webp" width="2360" height="1236" alt="Orange and white concept glider bearing the initials AS" fetchpriority="high">
+          <img src="assets/sailplaneopen.webp" width="2360" height="1236" alt="" class="cutaway">
+        </button>
+        <div class="summary">
+          <p>I’m an MEng aerospace engineer working on <a href="#airframe">eVTOL structures</a>, aircraft design and analysis. Explore the decisions and technical methods behind my projects.</p>
+          <div class="glider-tools">
+            <button id="skin" aria-pressed="false"><span></span>Cutaway</button>
+            <button class="inspect" data-view="sailplane"><svg><use href="#cube"/></svg>Explore in 3D</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="page" id="work">
+      <section id="projects" aria-labelledby="work-title">
+        <div class="heading"><h2 id="work-title">Selected work</h2><a class="portfolio-pdf" href="Aaditya-Syal-Portfolio.pdf" download="Aaditya-Syal-Portfolio.pdf">Portfolio PDF <svg><use href="#download"/></svg></a></div>
+        <p class="note">The 3D models and new schematic images are independent illustrations, not original project CAD or validation results. Engineering figures and employment dates should be verified before public applications.</p>
+        <div class="gallery">
+          <section class="feature drone">
+            <a href="#airframe" class="project">
+              <div class="art"><img loading="lazy" src="assets/drone.webp" width="1680" height="1024" alt="Concept medical aircraft with four rotors"></div>
+              <h3>Medical eVTOL <svg><use href="#arrow"/></svg></h3>
+              <p>Structural design of a medical eVTOL demonstrator: CFRP airframe, load cases, CAD integration and FEA for a planned tethered test.</p>
+            </a>
+            <button class="inspect" data-view="drone" aria-label="Explore medical eVTOL in 3D"><svg><use href="#cube"/></svg>3D</button>
+          </section>
+          <section class="feature wing">
+            <a href="#kestrel" class="project">
+              <div class="art"><img loading="lazy" src="assets/wing.webp" width="1680" height="1024" alt="Cutaway exposing wing ribs and spars"></div>
+              <h3>Project Kestrel <svg><use href="#arrow"/></svg></h3>
+              <p>I designed the modular wing of a humanitarian drone with a 10 kg maximum take-off mass.</p>
+            </a>
+            <button class="inspect" data-view="wing" aria-label="Explore the wing in 3D"><svg><use href="#cube"/></svg>3D</button>
+          </section>
+          <section class="feature crane">
+            <a href="#crane" class="project">
+              <div class="art"><img loading="lazy" src="assets/crane.webp" width="1680" height="1024" alt="Plywood crane truss and hook"></div>
+              <h3>Lightweight crane <svg><use href="#arrow"/></svg></h3>
+              <p>Lightweight plywood crane with a reported 51 g structure and an 18 kg design lifting target; structural sizing, FEA and prototyping.</p>
+            </a>
+            <button class="inspect" data-view="crane" aria-label="Explore the crane in 3D"><svg><use href="#cube"/></svg>3D</button>
+          </section>
+          <section class="feature coil">
+            <a href="#helical" class="project">
+              <div class="art"><img loading="lazy" src="assets/coil.webp" width="1680" height="1024" alt="Helical tube and machined fittings"></div>
+              <h3>Helical pipe flow <svg><use href="#arrow"/></svg></h3>
+              <p>I used ANSYS Fluent to study how the shape of a coil changes heat transfer and pressure drop.</p>
+            </a>
+            <button class="inspect" data-view="coil" aria-label="Explore the helical pipe in 3D"><svg><use href="#cube"/></svg>3D</button>
+          </section>
+
+          <section class="feature still-project aeromap">
+            <a href="#aeromap" class="project">
+              <div class="art"><img loading="lazy" src="assets/aeromap.svg" width="1100" height="760" alt="Illustrative plan-view diagram of a fixed-wing UAV highlighting its avionics bay; not original project CAD"></div>
+              <h3>AeroMAP · UAV avionics <svg><use href="#arrow"/></svg></h3>
+              <p>Mission systems integration, avionics assembly and ArduPilot-based planning for a VTOL fixed-wing UAV.</p>
+            </a>
+          </section>
+          <section class="feature still-project mav">
+            <a href="#mav" class="project">
+              <div class="art"><img loading="lazy" src="assets/mav.svg" width="1100" height="760" alt="Conceptual airfoil section diagram, not an original XFoil output or project result"></div>
+              <h3>MAV wing aerodynamics <svg><use href="#arrow"/></svg></h3>
+              <p>Airfoil analysis using XFoil, exploring lift, drag and aerodynamic design trade-offs for a micro air vehicle.</p>
+            </a>
+          </section>
+        </div>
+      </section>
+
+      <section id="experience" class="career-section" aria-labelledby="experience-title">
+        <div class="career-head"><h2 id="experience-title">Experience</h2><p>Design, verification and hands-on engineering in industry and research.</p></div>
+        <div class="experience-list">
+          <article class="career-entry"><div class="entry-meta"><span>2025 — Present</span><span>Structural design</span></div><div class="entry-copy"><h3>Structural Design Engineer</h3><p class="entry-organisation">Seveco Global Ltd · Project SkyRider</p><p>Developing the structural configuration of a medical eVTOL proof-of-concept aircraft. My work covers semi-monocoque fuselage geometry, CFRP and aluminium interfaces, motor-arm supports, landing-gear concepts and mechanical packaging. I build SolidWorks models and drawings, define static load cases, assess stress, displacement and buckling using FEA, and communicate design revisions with an international engineering team.</p><p class="entry-learning"><strong>Skills developed</strong> · Structural load paths, CAD assemblies and interfaces, composite design judgement, FEA interpretation, manufacturing considerations and multidisciplinary reviews.</p><a href="#airframe">Explore eVTOL case study →</a><p class="evidence-note">Prototype development and verification work; a tethered flight is planned, not presented as completed.</p></div></article>
+          <article class="career-entry"><div class="entry-meta"><span>Sep — Dec 2024</span><span>Industrial training</span></div><div class="entry-copy"><h3>Materials Engineering</h3><p class="entry-organisation">Rolls-Royce plc · Derby</p><p>Investigated machining-induced White Layer and Heavily Distorted Layer formation in steel. Prepared and examined specimens using optical microscopy and scanning electron microscopy, and interpreted nano-indentation measurements to connect near-surface microstructure with hardness and manufacturing conditions.</p><p class="entry-learning"><strong>Skills developed</strong> · Metallography, SEM, nano-indentation, experimental documentation, evidence-based conclusions and manufacturing–materials relationships.</p><p class="evidence-note">Detailed images and proprietary findings are excluded pending permission for public use.</p></div></article>
+          <article class="career-entry compact"><div class="entry-meta"><span>2022 — 2025</span><span>Leadership</span></div><div class="entry-copy"><h3>Assistant Manager</h3><p class="entry-organisation">Riverside Kitchen</p><p>Coordinated daily operations, supported staff training and stock control, and developed communication, prioritisation and customer-facing leadership skills alongside university studies.</p></div></article>
+        </div>
+      </section>
+      <section id="education" class="career-section" aria-labelledby="education-title">
+        <div class="career-head"><h2 id="education-title">Education</h2><p>Foundations in analysis, aircraft design and applied engineering.</p></div>
+        <div class="degree"><div><h3>MEng (Hons) Aerospace Engineering</h3><p>University of Sheffield · 2021–2025</p></div><p><strong>2:1</strong><span>Upper Second Class Honours</span></p></div>
+        <h3 class="modules-heading">Selected modules and what I learnt</h3>
+        <div class="modules">
+          <details><summary>Aircraft Design</summary><p>Aircraft configuration, competing performance constraints, mass budgets and how mechanical subsystems affect aircraft-level decisions.</p></details>
+          <details><summary>Aerodynamics & Aerospace Fluids</summary><p>Lift and drag mechanisms, airfoil behaviour, boundary layers, internal flow and the relationship between flow physics and design.</p></details>
+          <details><summary>Computational Fluid Dynamics</summary><p>Meshing, boundary conditions, turbulence modelling, convergence checks and validating numerical results against established correlations.</p></details>
+          <details><summary>Structural Vibration</summary><p>Natural frequencies, mode shapes, dynamic response and implications for structural integration and avoiding resonance.</p></details>
+          <details><summary>Aircraft Dynamics & Control</summary><p>Stability, aircraft motion, response to disturbances and the fundamentals of flight-control systems.</p></details>
+          <details><summary>Propulsion Technologies & Thermodynamics</summary><p>Engine and propulsion fundamentals, energy conversion, efficiency, thermal systems and heat-transfer considerations.</p></details>
+          <details><summary>Mechanical Design & Materials</summary><p>Stress and deformation, material behaviour, failure mechanisms, CAD, engineering drawings and manufacturable structural concepts.</p></details>
+          <details><summary>Final-year research project</summary><p>CFD Modelling of Helical Pipes using ANSYS Fluent: validation against literature, parametric studies of coil geometry, heat-transfer response and pressure-drop behaviour.</p></details>
+        </div>
+      </section>
+      <section id="expertise" class="career-section" aria-labelledby="expertise-title">
+        <div class="career-head"><h2 id="expertise-title">Tools & skills</h2><p>Software and methods used across professional and academic projects.</p></div>
+        <div class="skills-columns"><div><h3>Design & manufacture</h3><p>SolidWorks · Fusion 360 · Parametric CAD · Mechanical assemblies · Engineering drawings · GD&amp;T · DFM · BOMs · Prototyping</p></div><div><h3>Analysis & simulation</h3><p>ANSYS Mechanical · ANSYS Fluent · SimScale · Structural FEA · CFD · Buckling · Load-case development · MATLAB · Basic Python</p></div><div><h3>Aircraft systems & testing</h3><p>UAV integration · ArduPilot Mission Planner · Avionics packaging · Experimental methods · Optical microscopy · SEM · Nano-indentation</p></div></div>
+      </section>
+      <section id="progress" aria-labelledby="progress-name">
+        <div class="drawing">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Side elevation of a two-link folding desk light">
+            <defs>
+              <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#565960"/><stop offset=".09" stop-color="#e5e7e4"/><stop offset=".21" stop-color="#878885"/><stop offset=".54" stop-color="#393b3e"/><stop offset=".91" stop-color="#111317"/><stop offset="1" stop-color="#82786c"/></linearGradient>
+              <linearGradient id="disc" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#626266"/><stop offset=".8" stop-color="#202023"/><stop offset="1" stop-color="#93938f"/></linearGradient>
+              <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#fff4c6" stop-opacity=".88"/><stop offset=".35" stop-color="#ffd094" stop-opacity=".24"/><stop offset="1" stop-color="#ffc68b" stop-opacity=".06"/></linearGradient>
+              <radialGradient id="pool"><stop stop-color="#fffce1"/><stop offset=".46" stop-color="#ffca87" stop-opacity=".66"/><stop offset="1" stop-color="#ffbc70" stop-opacity="0"/></radialGradient>
+              <radialGradient id="shadow"><stop stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+              <filter id="soft" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+              <g id="pin"><circle r="13" fill="url(#disc)"/><circle r="11" fill="#111217"/><circle r="9" fill="url(#disc)"/><circle r="6.5" fill="#ff5619"/><path d="M-2-3H2L4 0L2 3H-2L-4 0Z" fill="#481905"/></g>
+            </defs>
+            <ellipse id="light-pool" fill="url(#pool)" cy="324" rx="205" ry="16"/>
+            <path id="light-cone" fill="url(#beam)" filter="url(#soft)"/>
+            <ellipse fill="url(#shadow)" cx="154" cy="326" rx="169" ry="9"/>
+            <rect x="99" y="318" width="168" height="8" rx="2" fill="#101012"/>
+            <path d="M90 323Q90 313 102 312H263Q275 313 275 323Z" fill="url(#metal)"/>
+            <path d="M158 312L168 282H192L205 312Z" fill="url(#disc)"/>
+            <g id="lamp-lower"><rect width="134" height="9" y="-10" rx="4" fill="url(#metal)"/><rect width="134" height="8" y="3" rx="4" fill="url(#metal)"/><rect x="20" y="-10" width="3" height="9" fill="#ff5415"/></g>
+            <g id="lamp-upper"><rect width="178" height="13" y="-6.5" rx="5" fill="url(#metal)"/><path d="M18 2H162" stroke="#101115" stroke-width="3"/><use href="#pin"/></g>
+            <use href="#pin" x="180" y="286"/>
+            <g id="lamp-head"><path d="M-9 0Q-9-21 38-16L146-5Q158-4 156 3L-9 9Z" fill="url(#metal)"/><rect x="144" y="-5" width="3" height="8" fill="#ff5415"/><path d="M16 8L136 4" stroke="#ffe69c" stroke-width="13" filter="url(#soft)"/><path d="M16 8L136 4" stroke="#fffce5" stroke-width="4"/><use href="#pin"/></g>
+          </svg>
+        </div>
+        <div class="workshop"><h2 id="progress-name">Work in progress</h2>
+          <p id="tease">A folding work light with a wing‑shaped head.</p>
+          <button id="reveal" aria-expanded="false" aria-controls="sketch">Reveal concept <svg><use href="#arrow"/></svg></button>
+          <div id="sketch" hidden>
+            <p>Two arms, 134 and 178 mm long, fold back over the base. The head pivots separately to keep the light level.</p>
+            <label>Open the arm <input type="range" min="0" max="100" value="76" id="fold"></label>
+            <p id="reach"></p>
+            <p class="note">Concept only. The next check is whether the base resists tipping at full reach.</p>
+          </div>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <div><p>I enjoy the point where engineering analysis becomes a physical design decision — changing the geometry of a part, how it joins an assembly or how it can be manufactured.</p>
+        <p>I graduated from the University of Sheffield with an MEng in Aerospace Engineering (2:1) in 2025. My interests span lightweight aircraft structures, UAVs, mechanical design and the validation process behind a dependable design.</p>
+        <p>I value curiosity, teamwork and learning from practical challenges. Outside engineering, I enjoy staying active, exploring new places and developing new skills.</p>
+        <p>I’m interested in UK mechanical design, aerospace design, structures and UAV opportunities. You can explore the case studies above or get in touch.</p>
+        <a href="mailto:aaditya.syal@gmail.com">aaditya.syal@gmail.com <svg><use href="#external"/></svg></a>
+        <a href="https://www.linkedin.com/in/aaditya-syal/" rel="noopener" target="_blank">LinkedIn <svg><use href="#external"/></svg></a></div>
+      </section>
+      <noscript>Please use the portfolio PDF for project details. Interactive models require JavaScript.</noscript>
+    </div>
+    <section id="lab" aria-label="Illustrative model lab">
+      <div class="page"><button data-view="engine"><img loading="lazy" src="assets/engine.webp" width="1680" height="994" alt="Exploded turbofan"><span><svg><use href="#play"/></svg>Play turbofan study</span></button></div>
+    </section>
+  </main>
+  <footer class="page"><img src="assets/mark.svg" width="40" height="25" alt=""><a href="#projects">Back to top ↑</a></footer>
+  <section id="story" aria-labelledby="story-name" hidden>
+    <div class="story-nav page"><button class="dismiss"><svg><use href="#arrow"/></svg> Back to work</button>
+      <button id="share-case">Copy project link</button></div>
+    <article></article>
+  </section>
+  <dialog id="viewer" aria-label="Interactive concept model viewer">
+    <div class="viewer-title">
+      <select id="model" aria-label="Choose illustrative model" disabled>
+        <option value="sailplane">Concept glider</option><option value="drone">Medical eVTOL</option><option value="wing">Wing structure</option><option value="crane">Crane truss</option><option value="coil">Helical pipe</option><option value="engine">Turbofan</option>
+      </select>
+      <button id="inventory" aria-controls="parts" aria-expanded="false" hidden>Parts</button>
+      <button class="dismiss" aria-label="Close 3D viewer" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <section id="parts" aria-label="Illustration parts" hidden>
+      <label id="granularity"><input type="checkbox" id="individual"> Show repeated parts individually</label>
+      <input id="filter" type="search" autocomplete="off" placeholder="Find a part" aria-label="Find a part">
+      <div id="part-list"></div>
+      <p>Illustrated parts, not a production bill of materials.</p>
+    </section>
+    <div class="stage">
+      <img alt="Static concept render">
+      <canvas tabindex="0" aria-label="Drag or use arrow keys to rotate. Tap a component or press P to cycle parts. Plus and minus to zoom. Home to reset."></canvas>
+    </div>
+    <div class="controls">
+      <div id="part-actions" hidden>
+        <button id="previous-part" aria-label="Previous part">←</button>
+        <button id="isolate" aria-pressed="false">Isolate</button>
+        <button id="next-part" aria-label="Next part">→</button>
+        <button id="clear-part" aria-label="Clear selected part"><svg><use href="#close"/></svg></button>
+      </div>
+      <p id="hint" role="status">Drag to rotate · Illustrative model</p>
+      <div class="tools">
+        <button id="spin" aria-pressed="false" disabled>Play</button>
+        <select aria-label="Viewing angle" id="projection"><option>Orbit</option><option>Front</option><option>Side</option><option>Top</option></select>
+        <button id="linework" aria-pressed="false">Line view</button>
+        <div class="zoom">
+          <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+          <button id="home" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+        </div>
+      </div>
+      <label class="spread">Assembled <input id="spread" type="range" aria-label="Exploded view" min="0" max="100" step="0.1" value="0"> Exploded</label>
+    </div>
+  </dialog>
+</body>
+</html>
