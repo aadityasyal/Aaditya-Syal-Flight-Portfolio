@@ -155,7 +155,7 @@ select{appearance:none;padding:0 34px 0 17px;background-image:url("data:image/sv
   .controls{font-size:14px;padding:0 0 12px}.spread input{flex:1}.spread{gap:9px;padding:0 9px;margin-top:12px}
   article p{font-size:16px}.experiment{margin-inline:-3%;padding:16px}
 }
-@media(max-width:440px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0}nav a{justify-content:center;font-size:clamp(12px,3.8vw,14px)}nav .cv{grid-column:4;justify-self:end}}
+@media(max-width:440px){nav{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(2px,1vw,5px)}nav a{font-size:clamp(10px,3.4vw,14px);min-width:0}nav .cv{padding-inline:6px;font-size:clamp(10px,3.4vw,14px)}}
 @media(max-width:370px){.tools{gap:5px;font-size:14px}.tools select{padding-left:12px}.tools button{padding-inline:10px}#spin{min-width:89px}.heading h2{font-size:27px}.portfolio-pdf{font-size:13px}}
 @media(max-height:540px) and (orientation:landscape){#viewer{height:100dvh;width:100%}.viewer-title{padding:8px 12px 0}.controls{padding:0 0 5px}#hint{position:absolute;top:19px;left:52%;transform:translateX(-50%);white-space:nowrap}.spread{margin-top:4px}.zoom{position:static}.tools{font-size:14px}}
 @media(max-height:540px) and (orientation:landscape){.stage{margin-top:0}#hint{top:6px;left:310px;right:65px;transform:none;white-space:normal;font-size:12px;line-height:1.12}.tools{gap:5px}.tools button{padding-inline:10px}.zoom{gap:4px}#parts{top:57px}#part-actions{position:absolute;left:10px;top:60px;display:grid;grid-template-columns:44px 44px}#part-actions #isolate{grid-row:1;grid-column:span 2;padding:0 5px;font-size:13px}#clear-part{display:none}}
@@ -215,8 +215,14 @@ article h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.044em;line-height:1
 .entry-meta{display:flex;flex-direction:column;gap:3px;font-size:15px;color:var(--soft)}
 .entry-copy h3,.degree h3{font-size:clamp(26px,3vw,49px);font-weight:520;letter-spacing:-.047em;line-height:1.12}
 .entry-organisation{font-size:clamp(16px,1.4vw,22px);color:#494e51;margin:10px 0 20px}
+.entry-organisation .company-link{color:#ad2c08!important;text-decoration:underline!important;text-decoration-color:#ad2c08!important;text-underline-offset:.18em!important;text-decoration-thickness:.08em!important;font-weight:520}
 .entry-copy>p:not(.entry-organisation){font-size:clamp(16px,1.18vw,20px);line-height:1.58;max-width:57em;margin-top:14px}
 .entry-copy .entry-learning{color:#404549}.entry-copy .evidence-note{font-size:14px!important;color:#656a6d}
+.entry-details{margin-top:28px;display:grid;row-gap:26px;max-width:57em}
+.entry-detail{display:grid;grid-template-columns:36% 1fr;column-gap:5%;align-items:start}
+.entry-details h4{font-size:clamp(18px,1.4vw,23px);font-weight:550;letter-spacing:-.035em;margin:0 0 8px}
+.entry-details ul{margin:0;padding-left:18px;color:var(--soft);font-size:clamp(15px,1.05vw,18px);line-height:1.55}
+.entry-details li+li{margin-top:6px}
 .entry-copy>a{display:inline-block;text-decoration:underline;text-underline-offset:5px;margin-top:18px;min-height:40px;font-weight:540}
 .degree{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #c9cccf;border-bottom:1px solid #c9cccf;padding:35px 0}
 .degree>div p{margin-top:8px;font-size:18px;color:var(--soft)}.degree>p{display:flex;flex-direction:column;text-align:right;color:var(--soft);font-size:14px}.degree strong{font-size:55px;letter-spacing:-.06em;line-height:1;color:var(--ink)}
@@ -226,4 +232,4 @@ article h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.044em;line-height:1
 .still-project .art{background:#dfe8ed}.still-project .art img{height:100%;object-fit:cover}.still-project.mav .art{background:#e7edf1}
 #about{scroll-margin-top:40px}
 @media(max-width:850px){.career-head{grid-template-columns:1fr;gap:22px}.career-entry{grid-template-columns:1fr;gap:16px}.entry-meta{flex-direction:row;gap:16px}.skills-columns{grid-template-columns:1fr;gap:30px}}
-@media(max-width:680px){.career-section{margin:70px 0}.career-head{margin-bottom:30px}.career-head h2{font-size:clamp(40px,9vw,63px)}.degree{align-items:start;flex-direction:column}.degree>p{text-align:left}.modules{grid-template-columns:1fr}.entry-copy h3{font-size:29px}}
+@media(max-width:680px){.career-section{margin:70px 0}.career-head{margin-bottom:30px}.career-head h2{font-size:clamp(40px,9vw,63px)}.degree{align-items:start;flex-direction:column}.degree>p{text-align:left}.modules{grid-template-columns:1fr}.entry-copy h3{font-size:29px}.entry-details{row-gap:18px}.entry-detail{grid-template-columns:1fr;row-gap:8px}}
