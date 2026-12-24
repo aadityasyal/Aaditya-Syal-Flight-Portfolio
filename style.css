@@ -211,7 +211,7 @@ article h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.044em;line-height:1
 .career-section{margin:clamp(90px,10vw,160px) 0;scroll-margin-top:35px}
 .career-head{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:end;margin-bottom:clamp(32px,4.6vw,72px)}
 .career-head p{max-width:26em;font-size:clamp(19px,1.7vw,29px);line-height:1.33;color:var(--soft)}
-.experience-list{border-top:1px solid #d0d4d6}.career-entry{display:grid;grid-template-columns:29% 1fr;gap:5%;padding:clamp(28px,4vw,60px) 0;border-bottom:1px solid #d0d4d6}
+.experience-list{border-top:0!important}.career-entry{display:grid;grid-template-columns:29% 1fr;gap:5%;padding:clamp(28px,4vw,60px) 0;border-bottom:0!important}
 .entry-meta{display:flex;flex-direction:column;gap:3px;font-size:15px;color:var(--soft)}
 .entry-copy h3,.degree h3{font-size:clamp(26px,3vw,49px);font-weight:520;letter-spacing:-.047em;line-height:1.12}
 .entry-organisation{font-size:clamp(16px,1.4vw,22px);color:#494e51;margin:10px 0 20px}
@@ -224,7 +224,7 @@ article h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.044em;line-height:1
 .entry-details ul{margin:0;padding-left:18px;color:var(--soft);font-size:clamp(15px,1.05vw,18px);line-height:1.55}
 .entry-details li+li{margin-top:6px}
 .entry-copy>a{display:inline-block;text-decoration:underline;text-underline-offset:5px;margin-top:18px;min-height:40px;font-weight:540}
-.degree{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #c9cccf;border-bottom:1px solid #c9cccf;padding:35px 0}
+.degree{display:flex;justify-content:space-between;gap:20px;align-items:center;border:0!important;border-top:0!important;border-bottom:0!important;padding:35px 0}
 .degree>div p{margin-top:8px;font-size:18px;color:var(--soft)}.degree>p{display:flex;flex-direction:column;text-align:right;color:var(--soft);font-size:14px}.degree strong{font-size:55px;letter-spacing:-.06em;line-height:1;color:var(--ink)}
 .modules-heading{font-size:clamp(24px,2.2vw,36px);font-weight:530;margin:55px 0 12px;letter-spacing:-.04em}
 .modules{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}.modules details{border-bottom:1px solid #d1d5d6;padding:18px 0}.modules summary{font-size:clamp(17px,1.38vw,22px);font-weight:530;cursor:pointer;min-height:44px;list-style-position:inside}.modules p{padding:6px 20px 14px;font-size:16px;color:var(--soft);line-height:1.52}
