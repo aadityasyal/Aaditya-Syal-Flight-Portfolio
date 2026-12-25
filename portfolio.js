@@ -68,7 +68,7 @@ const stories = {
         'Aerodynamic Analysis: ANSYS Fluent, OpenVSP (CFD)'
       ]]
     ],
-    presentations:['PDF'],
+    presentation:{title:'Project Kestrel',asset:'kestrel-presentation',slideCount:9},
     exercise:'Sketch a rib section',
     inputs:[['Chord',160,360,240,'mm'],['Hole diameter',4,10,8,'mm']],
     caveat:'Independent geometry example, not a Kestrel drawing. Symmetric 12% section sampled at 200 points. Net area subtracts three circular cut-outs. No spar slots, tolerances or strength checks. Not for manufacture.',
@@ -80,14 +80,28 @@ const stories = {
     }
   },
   crane: {
-    model:'crane', title:'Lightweight crane',meta:'CAD Engineer, Engineering Design Challenge · February – May 2023',
+    model:'crane', title:'Lightweight Crane Mechanism',meta:'CAD Engineer · February 2023 – May 2023',
     caption:'Illustrative truss and hoist, not the 51 g specimen. Separate the sides to see how the cross ties and braces connect them.',
-    intro:'I designed and prototyped a lightweight plywood crane in an engineering challenge. Earlier project records report a 51 g structure, an 18 kg lifting requirement and a top-ten mass ranking; these figures should be checked against the original test record before use as externally validated results.',
+    intro:'As part of an Engineering Design Challenge on lightweight crane mechanisms, I designed and manufactured plywood structures capable of lifting an 18 kg load. Using CAD modelling, analytical methods, and Finite Element Analysis (FEA), I optimised structural performance, analysed failure modes, and improved overall weight efficiency.',
     sections:[
-      ['Where less material hurts','A thinner compression member can buckle before its material reaches the allowable stress. I combined hand calculations and finite element analysis to evaluate stresses, buckling and likely failure modes as I reduced mass.'],
-      ['What the ratio means','18,000 g divided by 51 g gives a theoretical load-to-structure mass ratio of roughly 353:1 if the reported lifting load was achieved. This is not a safety factor or a certified working load.'],
-      ['Skills developed','Laser cutting, structural sizing, static stress and buckling FEA, prototype assembly, weight optimisation and engineering drawings.']
+      ['Key Responsibilities',[
+        'Designed and manufactured a 51 g plywood structure that successfully lifted 18 kg, achieving a top-10 ranking in weight efficiency.',
+        'Performed FEA simulations to assess stress, buckling behaviour, and critical failure points, ensuring a high safety factor.',
+        'Applied analytical calculations and simulation techniques to identify structural weaknesses and refine design choices.'
+      ]],
+      ['Achievement',[
+        'Successfully built a 51 g structure that lifted 18 kg, achieving a top-10 ranking in the whole cohort for weight efficiency.'
+      ]],
+      ['Lessons & Skills Learned',[
+        'Strengthened understanding of lightweight structural design and failure mechanics, complemented by practical experience applying FEA for design validation and iterative optimisation.',
+        'Developed teamwork, communication, leadership, and attention-to-detail skills in a competitive engineering environment.'
+      ]],
+      ['Tools Used',[
+        'CAD: Autodesk Fusion 360',
+        'Finite Element Analysis: Fusion 360 Simulation'
+      ]]
     ],
+    presentation:{title:'Lightweight Crane Mechanism',asset:'crane-presentation',slideCount:9},
     exercise:'What would five extra grams cost?',
     inputs:[['Added mass',0,30,5,'g']],
     caveat:'Arithmetic comparison only. Holding the reference mass at 18 kg does not establish that another structure could carry it.',
@@ -190,20 +204,20 @@ function route(){
     <div class="case-details page"><div class="case-notes">
       ${project.sections.map(([heading,text])=>`<h2>${heading}</h2>${Array.isArray(text)?`<ul>${text.map(item=>`<li>${item}</li>`).join('')}</ul>`:`<p>${text}</p>`}`).join('')}
     </div>
-      ${project.draw||project.presentations?`<div class="case-side">
+      ${project.draw||project.presentation?`<div class="case-side">
       ${project.draw?`<section class="experiment">
         <h2>${project.exercise}</h2><div id="result"></div>
         ${project.inputs.map(([label,min,max,value],index)=>`<label>${label}<output for="param${index}"></output><input type="range" id="param${index}" min="${min}" max="${max}" value="${value}"></label>`).join('')}
         <p class="note">${project.caveat}</p>
         ${key==='kestrel'?`<button class="action" id="export">Download example DXF ${icon('download')}</button>`:''}
       </section>`:''}
-      ${project.presentations?`<section class="case-documents" aria-labelledby="presentation-title">
+      ${project.presentation?`<section class="case-documents" aria-labelledby="presentation-title">
         <h2 id="presentation-title">Project presentation</h2>
-        <div class="document-grid">${project.presentations.map(format=>`<button class="document-card" data-presentation="${format.toLowerCase()}" aria-label="View the ${format} presentation, 9 slides">
-          <img src="${asset('assets/kestrel-presentation/slide-01.png')}" alt="" loading="lazy">
-          <span class="document-card-copy"><strong>Project Kestrel</strong><span>${format} · View slides</span></span>
-        </button>`).join('')}</div>
-        <dialog class="presentation-viewer" aria-label="Project Kestrel presentation viewer">
+        <div class="document-grid"><button class="document-card" data-presentation aria-label="View the PDF presentation, ${project.presentation.slideCount} slides">
+          <img src="${asset(`assets/${project.presentation.asset}/slide-01.png`)}" alt="" loading="lazy">
+          <span class="document-card-copy"><strong>${project.presentation.title}</strong><span>PDF · View slides</span></span>
+        </button></div>
+        <dialog class="presentation-viewer" aria-label="${project.presentation.title} presentation viewer">
           <div class="presentation-toolbar"><h2 class="presentation-title"></h2><button class="dismiss presentation-close" aria-label="Close presentation viewer" autofocus>${icon('close')}</button></div>
           <img class="presentation-slide" alt="">
           <div class="presentation-controls"><button class="presentation-previous" aria-label="Previous slide">Previous</button><output class="presentation-status" aria-live="polite"></output><button class="presentation-next" aria-label="Next slide">Next</button></div>
@@ -230,28 +244,29 @@ function route(){
   }
   inputs.forEach(input=>input.oninput=calculate)
   if(key==='kestrel')find('#export').onclick=()=>exportRib(values())
-  if(project.presentations){
+  if(project.presentation){
+    const presentation=project.presentation
     const presentationDialog=story.querySelector('.presentation-viewer')
     const presentationSlide=presentationDialog.querySelector('.presentation-slide')
     const presentationStatus=presentationDialog.querySelector('.presentation-status')
     const previousSlide=presentationDialog.querySelector('.presentation-previous')
     const nextSlide=presentationDialog.querySelector('.presentation-next')
-    const slideCount=9
+    const slideCount=presentation.slideCount
     let activeSlide=0
     const showSlide=index=>{
       activeSlide=Math.max(0,Math.min(index,slideCount-1))
-      const source=asset(`assets/kestrel-presentation/slide-${String(activeSlide+1).padStart(2,'0')}.png`)
+      const source=asset(`assets/${presentation.asset}/slide-${String(activeSlide+1).padStart(2,'0')}.png`)
       presentationSlide.src=source
-      presentationSlide.alt=`PDF presentation, slide ${activeSlide+1} of ${slideCount}`
+      presentationSlide.alt=`${presentation.title} PDF presentation, slide ${activeSlide+1} of ${slideCount}`
       presentationStatus.textContent=`Slide ${activeSlide+1} of ${slideCount}`
       previousSlide.disabled=activeSlide===0
       nextSlide.disabled=activeSlide===slideCount-1
     }
-    story.querySelectorAll('[data-presentation]').forEach(button=>button.onclick=()=>{
-      presentationDialog.querySelector('.presentation-title').textContent='Project Kestrel · PDF'
+    story.querySelector('[data-presentation]').onclick=()=>{
+      presentationDialog.querySelector('.presentation-title').textContent=`${presentation.title} · PDF`
       showSlide(0)
       presentationDialog.showModal()
-    })
+    }
     previousSlide.onclick=()=>showSlide(activeSlide-1)
     nextSlide.onclick=()=>showSlide(activeSlide+1)
     presentationDialog.querySelector('.presentation-close').onclick=()=>presentationDialog.close()
