@@ -43,15 +43,32 @@ const stories = {
     }
   },
   kestrel: {
-    model:'wing', title:'Project Kestrel',meta:'Wing Engineer · August 2023 – June 2024',
+    model:'wing', title:'Project: Kestrel',meta:'Wing Engineer · August 2023 – June 2024',
     caption:'Illustrative cutaway. The rib spacing, shape and materials are conceptual.',
-    intro:'I designed the modular wing for our team’s hybrid fixed-wing drone. It was intended to take off vertically for humanitarian missions. The 10 kg limit covered the entire aircraft at take-off, not just the payload.',
+    intro:'I worked as part of a 6-member engineering team to design and optimise the wing structures for a fully autonomous, VTOL-capable UAS for the IMechE UAS Challenge 2024. My role involved creating 3D CAD models for wing ribs and spars, performing structural analysis, and manufacturing prototypes using industry-standard tools and workflows.',
     sections:[
-      ['From section to assembly','I modelled the ribs, spars and their assemblies parametrically in Fusion 360. The ribs preserve the wing section. The spars carry bending loads along the span. Changing the section changes the depth available for the spar and the shape of every rib that meets it.'],
-      ['The mass budget','A thicker section can leave more depth for a spar, but it also changes the aerodynamics. I considered aerodynamic implications alongside the structural layout, mass and assembly constraints.'],
-      ['Build and iteration','The wing concept used modular ribs and spars. I explored laser-cut prototypes and revised servo integration to resolve packaging and manufacturability constraints within the team.'],
-      ['Skills developed','Fusion 360, modular wing design, rapid prototyping, FEA-informed iteration, team coordination and interface design.']
+      ['Key Responsibilities',[
+        'Designed wing ribs, spars, and modular wing components using Autodesk Fusion 360.',
+        'Performed structural & aerodynamical analysis including static stress, buckling, and deflection tests to ensure structural integrity.',
+        'Manufactured prototypes by producing laser-cut components and assembling full-scale wing structures for testing and final integration.',
+        'Optimised designs for weight, manufacturability, and performance through iterative development and engineering problem-solving.'
+      ]],
+      ['Achievements',[
+        'Successfully delivered a fully functional wing structure under strict time deadlines.',
+        'Improved wing manufacturability and reduced structural issues through design optimisation and rapid prototyping.'
+      ]],
+      ['Lessons & Skills Learned',[
+        'Strengthened expertise in CAD design, structural & aerodynamic analysis, and prototype manufacturing.',
+        'Enhanced problem-solving, teamwork, and time-management skills in a fast-paced engineering project environment.',
+        'Improved understanding of aerodynamic and structural trade-offs in wing design for UAV applications.'
+      ]],
+      ['Tools Used',[
+        'CAD & Design: Autodesk Fusion 360',
+        'Structural Analysis: Fusion 360 (FEA)',
+        'Aerodynamic Analysis: ANSYS Fluent (CFD), OpenVSP'
+      ]]
     ],
+    presentations:['PDF'],
     exercise:'Sketch a rib section',
     inputs:[['Chord',160,360,240,'mm'],['Hole diameter',4,10,8,'mm']],
     caveat:'Independent geometry example, not a Kestrel drawing. Symmetric 12% section sampled at 200 points. Net area subtracts three circular cut-outs. No spar slots, tolerances or strength checks. Not for manufacture.',
@@ -145,6 +162,8 @@ const storyKey=()=>Object.hasOwn(stories,location.hash.slice(1))?location.hash.s
 function route(){
   const key=storyKey(),project=stories[key]
   if(viewer.open)viewer.close()
+  const openPresentation=find('#story .presentation-viewer[open]')
+  if(openPresentation)openPresentation.close()
   document.title=`${project?project.title+' — ':''}Aaditya Syal — Aerospace Design Engineer`
   if(!project){
     if(!story.hidden){
@@ -169,14 +188,28 @@ function route(){
       <figcaption>${project.caption}</figcaption>
     </figure></div>
     <div class="case-details page"><div class="case-notes">
-      ${project.sections.map(([heading,text])=>`<h2>${heading}</h2><p>${text}</p>`).join('')}
+      ${project.sections.map(([heading,text])=>`<h2>${heading}</h2>${Array.isArray(text)?`<ul>${text.map(item=>`<li>${item}</li>`).join('')}</ul>`:`<p>${text}</p>`}`).join('')}
     </div>
+      ${project.draw||project.presentations?`<div class="case-side">
       ${project.draw?`<section class="experiment">
         <h2>${project.exercise}</h2><div id="result"></div>
         ${project.inputs.map(([label,min,max,value],index)=>`<label>${label}<output for="param${index}"></output><input type="range" id="param${index}" min="${min}" max="${max}" value="${value}"></label>`).join('')}
         <p class="note">${project.caveat}</p>
         ${key==='kestrel'?`<button class="action" id="export">Download example DXF ${icon('download')}</button>`:''}
       </section>`:''}
+      ${project.presentations?`<section class="case-documents" aria-labelledby="presentation-title">
+        <h2 id="presentation-title">Project presentation</h2>
+        <div class="document-grid">${project.presentations.map(format=>`<button class="document-card" data-presentation="${format.toLowerCase()}" aria-label="View the ${format} presentation, 9 slides">
+          <img src="${asset('assets/kestrel-presentation/slide-01.png')}" alt="" loading="lazy">
+          <span class="document-card-copy"><strong>Project Kestrel</strong><span>${format} · View slides</span></span>
+        </button>`).join('')}</div>
+        <dialog class="presentation-viewer" aria-label="Project Kestrel presentation viewer">
+          <div class="presentation-toolbar"><h2 class="presentation-title"></h2><button class="dismiss presentation-close" aria-label="Close presentation viewer" autofocus>${icon('close')}</button></div>
+          <img class="presentation-slide" alt="">
+          <div class="presentation-controls"><button class="presentation-previous" aria-label="Previous slide">Previous</button><output class="presentation-status" aria-live="polite"></output><button class="presentation-next" aria-label="Next slide">Next</button></div>
+        </dialog>
+      </section>`:''}
+      </div>`:''}
     </div>
     <div class="page case-end"><a class="next" href="#${next}">Next: ${stories[next].title} ${icon('arrow')}</a></div>`
   if(project.model)find('#separate').onclick=event=>{
@@ -197,6 +230,42 @@ function route(){
   }
   inputs.forEach(input=>input.oninput=calculate)
   if(key==='kestrel')find('#export').onclick=()=>exportRib(values())
+  if(project.presentations){
+    const presentationDialog=story.querySelector('.presentation-viewer')
+    const presentationSlide=presentationDialog.querySelector('.presentation-slide')
+    const presentationStatus=presentationDialog.querySelector('.presentation-status')
+    const previousSlide=presentationDialog.querySelector('.presentation-previous')
+    const nextSlide=presentationDialog.querySelector('.presentation-next')
+    const slideCount=9
+    let activeSlide=0
+    const showSlide=index=>{
+      activeSlide=Math.max(0,Math.min(index,slideCount-1))
+      const source=asset(`assets/kestrel-presentation/slide-${String(activeSlide+1).padStart(2,'0')}.png`)
+      presentationSlide.src=source
+      presentationSlide.alt=`PDF presentation, slide ${activeSlide+1} of ${slideCount}`
+      presentationStatus.textContent=`Slide ${activeSlide+1} of ${slideCount}`
+      previousSlide.disabled=activeSlide===0
+      nextSlide.disabled=activeSlide===slideCount-1
+    }
+    story.querySelectorAll('[data-presentation]').forEach(button=>button.onclick=()=>{
+      presentationDialog.querySelector('.presentation-title').textContent='Project Kestrel · PDF'
+      showSlide(0)
+      presentationDialog.showModal()
+    })
+    previousSlide.onclick=()=>showSlide(activeSlide-1)
+    nextSlide.onclick=()=>showSlide(activeSlide+1)
+    presentationDialog.querySelector('.presentation-close').onclick=()=>presentationDialog.close()
+    presentationDialog.addEventListener('click',event=>{
+      if(event.target===presentationDialog)presentationDialog.close()
+    })
+    const handlePresentationKeydown=event=>{
+      if(!presentationDialog.open)return
+      if(event.key==='ArrowLeft'){event.preventDefault();showSlide(activeSlide-1)}
+      if(event.key==='ArrowRight'){event.preventDefault();showSlide(activeSlide+1)}
+    }
+    document.addEventListener('keydown',handlePresentationKeydown)
+    presentationDialog.addEventListener('close',()=>document.removeEventListener('keydown',handlePresentationKeydown),{once:true})
+  }
   if(project.draw)calculate()
   find('main').hidden=true
   find('footer').hidden=true

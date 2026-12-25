@@ -44,6 +44,7 @@ h1{font-size:18.83cqw;line-height:.94;letter-spacing:-.046em;font-weight:545;mar
 #projects,#about{margin:clamp(90px,10vw,180px) 0}
 h2{font-size:clamp(44px,6vw,112px);font-weight:515;line-height:1;letter-spacing:-.063em}
 .heading{align-items:baseline;gap:12px}
+#projects .heading{padding-bottom:clamp(12px,1.5vw,24px);border-bottom:1px solid #d0d4d6}
 .note{font-size:14px;line-height:1.5;color:var(--soft);margin-top:14px}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,115px) 2vw;margin-top:40px}
 .feature{position:relative}
@@ -177,7 +178,27 @@ article figcaption{font-size:14px;color:var(--soft);margin-top:12px}
 .case-details{align-items:start;margin-top:clamp(62px,7vw,140px)}
 article h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.044em;line-height:1.13;text-wrap:balance;margin-bottom:16px}
 .case-notes p{font-size:clamp(17px,1.28vw,23px);max-width:44em}
-.case-notes p+h2{margin-top:2em}
+.case-notes ul{font-size:clamp(17px,1.28vw,23px);line-height:1.55;max-width:44em;padding-left:1.25em;color:var(--soft)}
+.case-notes li+li{margin-top:.45em}
+.case-notes p+h2,.case-notes ul+h2{margin-top:2em}
+.case-documents{margin-top:clamp(34px,4vw,62px)}
+.case-documents>h2{font-size:clamp(24px,2.1vw,34px);margin-bottom:16px}
+.document-grid{display:grid;grid-template-columns:1fr}
+.document-card{overflow:hidden;text-align:left;background:#fff;border:1px solid #d0d4d6;border-radius:12px}
+.document-card:hover{transform:translateY(-3px)}
+.document-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.document-card-copy{display:grid;gap:4px;padding:12px}
+.document-card-copy strong{font-size:15px;font-weight:550}
+.document-card-copy>span{font-size:13px;color:var(--soft)}
+.presentation-viewer{width:min(95vw,1180px);padding:16px;border-radius:14px}
+.presentation-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.presentation-toolbar,.presentation-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.presentation-title{font-size:clamp(18px,2vw,26px);font-weight:530;letter-spacing:-.03em}
+.presentation-close{flex:none}
+.presentation-slide{width:100%;max-height:calc(94dvh - 150px);aspect-ratio:16/9;object-fit:contain;background:#fff}
+.presentation-controls button{min-height:44px;padding:0 16px;border-radius:30px;background:#fff;font-weight:520}
+.presentation-controls button:disabled{opacity:.42;cursor:default}
+.presentation-status{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .case-end{padding:clamp(50px,6vw,114px) 0}
 .next{font-size:clamp(24px,3.1vw,56px);letter-spacing:-.04em;line-height:1.2;gap:16px}
 .experiment{padding:clamp(22px,3vw,50px);margin:0;background:var(--lab-paper,#e7ebec)}
@@ -205,12 +226,16 @@ article h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.044em;line-height:1
   #story-name{font-size:clamp(42px,10vw,68px)}.case-title .lead{font-size:19px;line-height:1.38}
   article .art{aspect-ratio:1.48}article figcaption{font-size:13px}
   .case-title .inspect{margin-top:19px}.case-end{max-width:620px}.case-notes p+h2{margin-top:32px}
+  .presentation-viewer{width:100%;height:auto;max-height:94dvh;padding:12px;border-radius:0}
+  .presentation-slide{max-height:calc(94dvh - 150px)}
   #progress{grid-template-columns:1fr;gap:0;padding:5% 7%;background:radial-gradient(ellipse at 60% 32%,#655344,transparent 44%),#1e2022}.drawing{max-width:430px;margin:auto}.workshop{padding:22px 0}#reveal{margin-top:18px}
 }
 
 /* Career expansion — follows Flight typography without decorative badges */
 .career-section{margin:clamp(90px,10vw,160px) 0;scroll-margin-top:35px}
 .career-head{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:end;margin-bottom:clamp(32px,4.6vw,72px)}
+#experience .career-head{margin-bottom:clamp(12px,1.5vw,24px)}
+#education .career-head{margin-bottom:clamp(12px,1.5vw,24px)}
 #expertise .career-head{border-bottom:1px solid #d0d4d6;padding-bottom:24px;margin-bottom:28px}
 .career-head p{max-width:26em;font-size:clamp(19px,1.7vw,29px);line-height:1.33;color:var(--soft)}
 .experience-list{border-top:1px solid #d0d4d6}.career-entry{display:grid;grid-template-columns:29% 1fr;gap:5%;padding:clamp(28px,4vw,60px) 0;border-bottom:1px solid #d0d4d6}
