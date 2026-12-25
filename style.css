@@ -182,7 +182,6 @@ article h2{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.044em;line-height:1
 .case-notes li+li{margin-top:.45em}
 .case-notes p+h2,.case-notes ul+h2{margin-top:2em}
 .case-documents{margin-top:clamp(34px,4vw,62px)}
-.case-documents>h2{font-size:clamp(24px,2.1vw,34px);margin-bottom:16px}
 .document-grid{display:grid;grid-template-columns:1fr}
 .document-card{overflow:hidden;text-align:left;background:#fff;border:1px solid #d0d4d6;border-radius:12px}
 .document-card:hover{transform:translateY(-3px)}

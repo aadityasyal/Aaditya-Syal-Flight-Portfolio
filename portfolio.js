@@ -65,7 +65,7 @@ const stories = {
       ['Tools Used',[
         'CAD & Design: Autodesk Fusion 360',
         'Structural Analysis: Fusion 360 (FEA)',
-        'Aerodynamic Analysis: ANSYS Fluent (CFD), OpenVSP'
+        'Aerodynamic Analysis: ANSYS Fluent, OpenVSP (CFD)'
       ]]
     ],
     presentations:['PDF'],
