@@ -3,14 +3,35 @@ const asset = path => window.portableAssets?.[path] || path
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
 const stories = {
   aeromap: {
-    still:'assets/aeromap.svg',alt:'Illustrative fixed-wing UAV plan view with avionics bay, not an original project drawing',
-    title:'AeroMAP · VTOL UAV avionics',meta:'Avionics Mission Systems Lead · University team project',
-    caption:'Illustrative schematic only. Replace with approved AeroMAP aircraft photographs, wiring diagrams and flight-system evidence.',
-    intro:'I contributed to an autonomous VTOL fixed-wing UAV project through avionics and mission-systems integration. The work involved understanding how flight-control hardware, aircraft packaging, electrical interfaces and mission planning connect to the wider airframe.',
+    still:'assets/joe-flyden-in-air.JPG',alt:'AeroMAP fixed-wing VTOL UAS flying in the air',
+    title:'AeroMAP: UAS Development',meta:'Avionics Mission Systems Lead · September 2023 – May 2024',
+    caption:'AeroMAP fixed-wing VTOL UAS in flight.',
+    intro:'Designed and built a fully autonomous fixed-wing VTOL UAS for aerial photography and search operations, leading avionics integration, mission planning, final assembly and system testing while ensuring timely project delivery within budget.',
     sections:[
-      ['My contribution','I supported avionics integration, physical assembly and mission planning with ArduPilot Mission Planner. The engineering challenge was coordinating multiple systems and ensuring the mechanical and electrical interfaces could be assembled and assessed together.'],
-      ['Integration and verification','A defensible portfolio version should show an approved avionics architecture, an interface or wiring diagram and documented integration checks. Detailed flight outcomes are intentionally omitted until supported by records.'],
-      ['Skills developed','Avionics integration, aircraft systems thinking, assembly discipline, ArduPilot Mission Planner, cross-disciplinary teamwork and test planning.']
+      ['Key Responsibilities',[
+        'Evaluated and selected avionics components based on aircraft design and mission requirements.',
+        'Developed the ground control station configuration and autonomous mission planning strategy.',
+        'Configured and calibrated flight control parameters, navigation systems and communication interfaces.',
+        'Led avionics integration and final aircraft assembly, ensuring compatibility between mechanical and electronic systems.',
+        'Conducted ground and flight testing, identified technical issues and implemented corrective solutions.',
+        'Coordinated with multidisciplinary team members to ensure timely project delivery within budget and resource constraints.'
+      ]],
+      ['Key Achievements',[
+        'Successfully designed, built and flew a fixed-wing VTOL UAS.',
+        'Successfully integrated avionics, flight control, navigation and mission systems into the aircraft.',
+        'Configured autonomous mission planning and optimised flight control parameters.',
+        'Resolved technical challenges during system integration, assembly and testing.',
+        'Delivered a functional aircraft within the allocated project timeline and budget.'
+      ]],
+      ['Lessons & Skills Learned',[
+        'Avionics & Flight Control: Understanding aircraft electronics, flight controllers, sensors and navigation systems.',
+        'Systems Integration: Integrating mechanical, electrical and software subsystems into a functional aircraft.',
+        'Autonomous Mission Planning: Configuring flight missions, waypoints and operational parameters.',
+        'Testing & Troubleshooting: Identifying system faults and implementing practical engineering solutions.',
+        'Engineering Decision-Making: Evaluating design alternatives against performance, cost and operational requirements.',
+        'Project Management & Leadership: Managing technical responsibilities, coordinating team activities and delivering against deadlines.',
+        'Aircraft Development: Gained hands-on experience across the aircraft development lifecycle, from conceptual design to manufacturing, assembly and flight testing.'
+      ]]
     ]
   },
   mav: {
@@ -111,15 +132,35 @@ const stories = {
     }
   },
   helical: {
-    model:'coil',title:'Helical pipe flow',meta:'MEng dissertation, University of Sheffield · September 2024 – May 2025',
+    model:'coil',title:'CFD Modelling of Helical Pipes',meta:'Dissertation · September 2024 – May 2025',
     caption:'Copper is a material illustration. The moving marker traces the tube, not a CFD solution.',
-    intro:'I built and validated computational fluid dynamics models in ANSYS Fluent to study two competing outcomes: how much heat a coil can transfer and how much pressure is lost along the pipe.',
+    intro:'As part of my dissertation research, I conducted CFD modelling of helical pipes to investigate how geometric parameters (such as coil diameter, pipe diameter, curvature ratio, and coil pitch) affect heat transfer and pressure drop performance.',
     sections:[
-      ['Separating geometry from performance','I varied the pipe diameter, coil diameter, curvature ratio and pitch. A tighter bend changes the flow within the cross-section. Changing the coil diameter also changes tube length if the number of turns stays fixed.'],
-      ['Why pressure drop matters','A higher heat transfer rate can come at the cost of more pumping power. At a fixed volumetric flow rate, doubling the pressure drop doubles the hydraulic power required to overcome it. A thermal comparison alone misses that cost.'],
-      ['Methods and verification','My reported dissertation setup used water flow, a constant-temperature pipe wall, the k–ω SST turbulence model and mesh refinement. I compared predicted thermal and pressure-loss trends with published correlations; numerical error figures should be taken from the final dissertation before publishing.'],
-      ['Skills developed','ANSYS Fluent, CFD mesh generation, heat-transfer analysis, Reynolds and Dean number interpretation, literature validation and technical research.']
+      ['Key Responsibilities',[
+        'Developed multiple CAD models of helical pipes with varying geometric parameters.',
+        'Performed CFD simulations to analyse conjugate heat transfer and pressure drop behaviour across different geometries.',
+        'Carried out extensive literature research to understand how helical geometry influences thermal–fluid dynamics in applications such as heat exchangers and steam generators.'
+      ]],
+      ['Achievements',[
+        'Successfully modelled and simulated multiple helical pipe configurations with reliable and consistent results.',
+        'Produced a well-structured dissertation demonstrating strong technical understanding and the ability to apply CFD to real engineering problems.',
+        'Received an excellent project grade and special recognition from my supervisor for the high quality of analysis and technical depth.'
+      ]],
+      ['Skills & Lessons Learnt',[
+        'Gained a strong understanding of secondary flows, flow visualisation, heat transfer enhancement, and comparisons between helical and straight pipe behaviour.',
+        'Developed advanced competency in Computational Fluid Dynamics, including turbulence modelling, meshing strategies, and solver setup and convergence methods.',
+        'Enhanced ability to interpret simulation outputs, validate results, and draw meaningful engineering conclusions.',
+        'Strengthened organisational, problem-solving, critical-thinking, and project management skills by independently planning and executing the entire project.'
+      ]],
+      ['Tools Used',[
+        'CAD Modelling: Fusion 360',
+        'CFD Simulation & Post-Processing: ANSYS Fluent, CFD-Post',
+        'Data Analysis: MATLAB, Microsoft Excel',
+        'Technical Documentation: Microsoft Word, Microsoft PowerPoint'
+      ]]
     ],
+    presentation:{title:'Dissertation Presentation',asset:'dissertation-presentation',slideCount:14},
+    report:{title:'Dissertation Report',file:'assets/Dissertation - Report.pdf',preview:'assets/dissertation-report-cover.png'},
     exercise:'How much tube makes a coil?',
     inputs:[['Turns',2,12,6,''],['Centreline diameter',40,160,90,'mm'],['Pitch per turn',12,45,24,'mm']],
     caveat:'Geometry only, not dissertation results. Centreline length = turns × √((π × diameter)² + pitch²). Excludes straight ends, fittings and bend allowances.',
@@ -204,24 +245,31 @@ function route(){
     <div class="case-details page"><div class="case-notes">
       ${project.sections.map(([heading,text])=>`<h2>${heading}</h2>${Array.isArray(text)?`<ul>${text.map(item=>`<li>${item}</li>`).join('')}</ul>`:`<p>${text}</p>`}`).join('')}
     </div>
-      ${project.draw||project.presentation?`<div class="case-side">
+      ${project.draw||project.presentation||project.report?`<div class="case-side">
       ${project.draw?`<section class="experiment">
         <h2>${project.exercise}</h2><div id="result"></div>
         ${project.inputs.map(([label,min,max,value],index)=>`<label>${label}<output for="param${index}"></output><input type="range" id="param${index}" min="${min}" max="${max}" value="${value}"></label>`).join('')}
         <p class="note">${project.caveat}</p>
         ${key==='kestrel'?`<button class="action" id="export">Download example DXF ${icon('download')}</button>`:''}
       </section>`:''}
-      ${project.presentation?`<section class="case-documents" aria-labelledby="presentation-title">
-        <h2 id="presentation-title">Project presentation</h2>
-        <div class="document-grid"><button class="document-card" data-presentation aria-label="View the PDF presentation, ${project.presentation.slideCount} slides">
-          <img src="${asset(`assets/${project.presentation.asset}/slide-01.png`)}" alt="" loading="lazy">
-          <span class="document-card-copy"><strong>${project.presentation.title}</strong><span>PDF · View slides</span></span>
-        </button></div>
+      ${project.presentation||project.report?`<section class="case-documents" aria-labelledby="documents-title">
+        <h2 id="documents-title">Project documents</h2>
+        <div class="document-grid">
+          ${project.presentation?`<button class="document-card" data-presentation aria-label="View the PDF presentation, ${project.presentation.slideCount} slides">
+            <img src="${asset(`assets/${project.presentation.asset}/slide-01.png`)}" alt="" loading="lazy">
+            <span class="document-card-copy"><strong>${project.presentation.title}</strong><span>PDF · View slides</span></span>
+          </button>`:''}
+          ${project.report?`<a class="document-card report-card" href="${asset(project.report.file)}" target="_blank" rel="noopener" aria-label="Open the dissertation report PDF">
+            <img src="${asset(project.report.preview)}" alt="" loading="lazy">
+            <span class="document-card-copy"><strong>${project.report.title}</strong><span>PDF · View report</span></span>
+          </a>`:''}
+        </div>
+        ${project.presentation?`
         <dialog class="presentation-viewer" aria-label="${project.presentation.title} presentation viewer">
           <div class="presentation-toolbar"><h2 class="presentation-title"></h2><button class="dismiss presentation-close" aria-label="Close presentation viewer" autofocus>${icon('close')}</button></div>
           <img class="presentation-slide" alt="">
           <div class="presentation-controls"><button class="presentation-previous" aria-label="Previous slide">Previous</button><output class="presentation-status" aria-live="polite"></output><button class="presentation-next" aria-label="Next slide">Next</button></div>
-        </dialog>
+        </dialog>`:''}
       </section>`:''}
       </div>`:''}
     </div>
@@ -306,6 +354,37 @@ find('#story .dismiss').onclick=closeStory
 find('#share-case').onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);find('#share-case').textContent='Link copied'}
   catch{window.prompt('Copy this project link',location.href)}
+}
+const whiteLayerTrigger=find('[data-white-layer-presentation]')
+if(whiteLayerTrigger){
+  const dialog=find('#white-layer-presentation')
+  const slide=dialog.querySelector('.white-layer-slide')
+  const status=dialog.querySelector('.white-layer-status')
+  const previous=dialog.querySelector('.white-layer-previous')
+  const next=dialog.querySelector('.white-layer-next')
+  let activeSlide=0
+  const showSlide=index=>{
+    activeSlide=Math.max(0,Math.min(index,9))
+    slide.src=asset(`assets/white-layer-presentation/slide-${String(activeSlide+1).padStart(2,'0')}.png`)
+    slide.alt=`White Layer Formation presentation, slide ${activeSlide+1} of 10`
+    status.textContent=`Slide ${activeSlide+1} of 10`
+    previous.disabled=activeSlide===0
+    next.disabled=activeSlide===9
+  }
+  whiteLayerTrigger.onclick=()=>{
+    showSlide(0)
+    dialog.showModal()
+  }
+  previous.onclick=()=>showSlide(activeSlide-1)
+  next.onclick=()=>showSlide(activeSlide+1)
+  dialog.querySelector('.white-layer-close').onclick=()=>dialog.close()
+  dialog.addEventListener('click',event=>{
+    if(event.target===dialog)dialog.close()
+  })
+  dialog.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'){event.preventDefault();showSlide(activeSlide-1)}
+    if(event.key==='ArrowRight'){event.preventDefault();showSlide(activeSlide+1)}
+  })
 }
 find('#viewer .dismiss').onclick=()=>viewer.close()
 viewer.addEventListener('click',event=>{
